@@ -1,0 +1,53 @@
+### Software Interface Agreement
+
+-------------------------------------------------------------------------------------------
+
+**User Login**
+| Description                        | Authenticates a user and creates a login session using JWT stored in an HTTP-only cookie       |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Endpoint                           | `http://localhost:3001/api/login`                                                              |
+| HTTP Method                        | POST                                                                                           |
+| Sample Request                     | `{ "username": "user1", "password": "password123" }`                                           |
+| 200 Response (login successful)    | `{ "success": true, "username": "user1", "role": "admin", "area": "East", "hasVoted": false }` |
+| 401 Response (invalid credentials) | `{ "message": "Invalid username or password" }`                                                |
+| 500 Response (server error)        | `{ "message": "Server error" }`                                                                |
+
+
+
+-------------------------------------------------------------------------------------------
+
+**Get Current Logged-In User**
+| Description                                  | Retrieves the current authenticated user based on JWT stored in cookies       |
+| -------------------------------------------- | ----------------------------------------------------------------------------- |
+| Endpoint                                     | `http://localhost:3001/api/me`                                                |
+| HTTP Method                                  | GET                                                                           |
+| Sample Request                               | -                                                                             |
+| 200 Response (user authenticated)            | `{ "username": "user1", "role": "admin", "area": "East", "hasVoted": false }` |
+| 401 Response (not logged in / invalid token) | `{ "message": "Not logged in" }`                                              |
+| 404 Response (user not found)                | `{ "message": "User not found" }`                                             |
+
+
+-------------------------------------------------------------------------------------------
+
+**User Logout**
+| Description                      | Logs out the user by clearing the JWT authentication cookie |
+| -------------------------------- | ----------------------------------------------------------- |
+| Endpoint                         | `http://localhost:3001/api/logout`                          |
+| HTTP Method                      | POST                                                        |
+| Sample Request                   | -                                                           |
+| 200 Response (logout successful) | `{ "success": true }`                                       |
+
+
+-------------------------------------------------------------------------------------------
+
+**Dataset Poll Download**
+| Description                  | Fetches and proxies a CSV dataset from data.gov.sg using a dataset ID |
+| ---------------------------- | --------------------------------------------------------------------- |
+| Endpoint                     | `http://localhost:3001/api/datasets/{datasetId}/poll-download`        |
+| HTTP Method                  | GET                                                                   |
+| Sample Request               | -                                                                     |
+| Path Parameter               | `datasetId` – Public dataset identifier                               |
+| 200 Response (success)       | CSV file returned as `text/csv`                                       |
+| 500 Response (fetch failure) | `{ "message": "Failed to fetch dataset" }`                            |
+
+-------------------------------------------------------------------------------------------

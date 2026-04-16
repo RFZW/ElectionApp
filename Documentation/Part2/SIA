@@ -1,0 +1,275 @@
+### Software Interface Agreement
+
+-------------------------------------------------------------------------------------------
+### User Login
+| Description    | Authenticates a user and creates a JWT session stored in an HTTP-only cookie |
+| -------------- | ---------------------------------------------------------------------------- |
+| Endpoint       | `http://localhost:3001/api/login`                                            |
+| HTTP Method    | POST                                                                         |
+| Sample Request | `{ "username": "user1", "password": "password123" }`                         |
+| 200 Response   | `{ "success": true, "username": "user1", "role": "admin", "area": "East" }`  |
+| 401 Response   | `{ "message": "Invalid username or password" }`                              |
+| 500 Response   | `{ "message": "Server error" }`                                              |
+
+-------------------------------------------------------------------------------------------
+### Get Current User
+| Description             | Retrieves authenticated user details using JWT cookie      |
+| ----------------------- | ---------------------------------------------------------- |
+| Endpoint                | `http://localhost:3001/api/me`                             |
+| HTTP Method             | GET                                                        |
+| Authentication Required | Yes                                                        |
+| 200 Response            | `{ "username": "user1", "role": "admin", "area": "East" }` |
+| 401 Response            | `{ "message": "Not logged in" }`                           |
+| 404 Response            | `{ "message": "User not found" }`                          |
+
+-------------------------------------------------------------------------------------------
+### Logout
+| Description             | Clears JWT cookie and logs out user |
+| ----------------------- | ----------------------------------- |
+| Endpoint                | `http://localhost:3001/api/logout`  |
+| HTTP Method             | POST                                |
+| Authentication Required | Yes                                 |
+| 200 Response            | `{ "success": true }`               |
+
+-------------------------------------------------------------------------------------------
+### Create User
+| Description    | Creates a new user account                                                               |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| Endpoint       | `http://localhost:3001/api/userdata`                                                     |
+| HTTP Method    | POST                                                                                     |
+| Sample Request | `{ "username": "user1", "password": "pass123", "role_name": "citizen", "area": "East" }` |
+| 200 Response   | `{ "message": "User created successfully" }`                                             |
+| 400 Response   | `{ "error": "Missing required fields" }`                                                 |
+| 500 Response   | `{ "error": "Database error" }`                                                          |
+
+-------------------------------------------------------------------------------------------
+### Get All User (Admin: Edit Accounts Data)
+| Description             | Retrieves all users (Admin access required)                                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------- |
+| Endpoint                | `http://localhost:3001/api/users`                                                              |
+| HTTP Method             | GET                                                                                            |
+| Authentication Required | Yes (Admin)                                                                                    |
+| 200 Response            | `[ { "username": "user1", "role_name": "citizen", "area": "East", "created": "2026-01-01" } ]` |
+| 401 Response            | `{ "message": "Unauthorized" }`                                                                |
+| 403 Response            | `{ "message": "Forbidden" }`                                                                   |
+
+-------------------------------------------------------------------------------------------
+### Update User
+| Description    | Updates password, role, or area of a user                         |
+| -------------- | ----------------------------------------------------------------- |
+| Endpoint       | `http://localhost:3001/api/userdata/:username`                    |
+| HTTP Method    | PUT                                                               |
+| Sample Request | `{ "password": "newpass", "role_name": "admin", "area": "West" }` |
+| 200 Response   | `{ "message": "User updated" }`                                   |
+| 500 Response   | `{ "error": "Database update failed" }`                           |
+
+-------------------------------------------------------------------------------------------
+### Delete Account in Account Management
+| Description             | Deletes a user from the userdata table         |
+| ----------------------- | ---------------------------------------------- |
+| Endpoint                | `http://localhost:3001/api/userdata/:username` |
+| HTTP Method             | DELETE                                         |
+| Authentication Required | (Depends on your middleware)                   |
+| 200 Response            | `{ "message": "User deleted successfully" }`   |
+| 404 Response            | `{ "error": "User not found" }`                |
+| 500 Response            | `{ "error": "Error message" }`                 |
+
+-------------------------------------------------------------------------------------------
+### Get Constituency from Database
+| Description  | Retrieves all constituencies                   |
+| ------------ | ---------------------------------------------- |
+| Endpoint     | `http://localhost:3001/api/constituencies`     |
+| HTTP Method  | GET                                            |
+| 200 Response | `[ "East Coast", "West Coast" ]`               |
+| 500 Response | `{ "error": "Failed to load constituencies" }` |
+
+-------------------------------------------------------------------------------------------
+### Sync Constituency(Only once to get data from gov)
+| Description  | Syncs constituencies from external dataset                                |
+| ------------ | ------------------------------------------------------------------------- |
+| Endpoint     | `http://localhost:3001/api/constituencies/sync`                           |
+| HTTP Method  | POST                                                                      |
+| 200 Response | `{ "message": "Constituencies synced", "totalFound": 31, "inserted": 5 }` |
+| 500 Response | `{ "error": "Failed to sync constituencies" }`                            |
+
+-------------------------------------------------------------------------------------------
+### Create Custom Constituency
+| Description    | Adds a new constituency                         |
+| -------------- | ----------------------------------------------- |
+| Endpoint       | `http://localhost:3001/api/constituencies`      |
+| HTTP Method    | POST                                            |
+| Sample Request | `{ "constituency": "North East" }`              |
+| 200 Response   | `{ "message": "Constituency added", "id": 12 }` |
+| 409 Response   | `{ "error": "Constituency already exists" }`    |
+
+-------------------------------------------------------------------------------------------
+### Delete Constituency
+| Description    | Deletes a constituency                               |
+| -------------- | ---------------------------------------------------- |
+| Endpoint       | `http://localhost:3001/api/constituencies`           |
+| HTTP Method    | DELETE                                               |
+| Sample Request | `{ "constituency": "North East" }`                   |
+| 200 Response   | `{ "message": "Constituency deleted successfully" }` |
+| 404 Response   | `{ "error": "Constituency not found" }`              |
+
+-------------------------------------------------------------------------------------------
+### Get Parties from Database
+| Description  | Retrieves all parties                                      |
+| ------------ | ---------------------------------------------------------- |
+| Endpoint     | `http://localhost:3001/api/parties`                        |
+| HTTP Method  | GET                                                        |
+| 200 Response | `[ { "id": 1, "p_name": "Party A", "p_initials": "PA" } ]` |
+
+-------------------------------------------------------------------------------------------
+### Create Custom Parties
+| Description    | Creates a new political party                 |
+| -------------- | --------------------------------------------- |
+| Endpoint       | `http://localhost:3001/api/parties`           |
+| HTTP Method    | POST                                          |
+| Sample Request | `{ "p_name": "Party A", "p_initials": "PA" }` |
+| 200 Response   | `{ "message": "Party created successfully" }` |
+| 409 Response   | `{ "error": "Party already exists" }`         |
+
+-------------------------------------------------------------------------------------------
+### Delete Parties
+| Description    | Deletes a political party                     |
+| -------------- | --------------------------------------------- |
+| Endpoint       | `http://localhost:3001/api/parties`           |
+| HTTP Method    | DELETE                                        |
+| Sample Request | `{ "p_name": "Party A" }`                     |
+| 200 Response   | `{ "message": "Party deleted successfully" }` |
+| 404 Response   | `{ "error": "Party not found" }`              |
+
+-------------------------------------------------------------------------------------------
+### Get Party Member (All)
+| Description             | Retrieves all party members grouped by party initials                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| Endpoint                | `http://localhost:3001/api/party-members`                                                   |
+| HTTP Method             | GET                                                                                         |
+| Authentication Required | No                                                                                          |
+| 200 Response            | `{ "PAP": [ { "id": 1, "name": "John Doe" } ], "WP": [ { "id": 2, "name": "Jane Tan" } ] }` |
+| 500 Response            | `{ "message": "Server error" }`                                                             |
+
+-------------------------------------------------------------------------------------------
+### Get Party Member (Specific)
+| Description  | Retrieves party members by party initials         |
+| ------------ | ------------------------------------------------- |
+| Endpoint     | `http://localhost:3001/api/party-members/:parInt` |
+| HTTP Method  | GET                                               |
+| 200 Response | `[ { "id": 1, "pm_name": "John Doe" } ]`          |
+
+-------------------------------------------------------------------------------------------
+### Create Custom Parties Members
+| Description    | Adds a new party member                            |
+| -------------- | -------------------------------------------------- |
+| Endpoint       | `http://localhost:3001/api/party-members`          |
+| HTTP Method    | POST                                               |
+| Sample Request | `{ "pm_name": "John Doe", "par_int": "PA" }`       |
+| 200 Response   | `{ "message": "Party member added successfully" }` |
+| 409 Response   | `{ "error": "Party member already exists" }`       |
+
+-------------------------------------------------------------------------------------------
+### Delete Parties Members
+| Description    | Deletes a party member using their unique ID |
+| -------------- | -------------------------------------------- |
+| Endpoint       | `http://localhost:3001/api/party-member/:id` |
+| HTTP Method    | DELETE                                       |
+| URL Parameter  | `id` (Party Member ID)                       |
+| Sample Request | `DELETE /api/party-member/5`                 |
+| 200 Response   | `{ "success": true }`                        |
+| 500 Response   | `{ "message": "Server error" }`              |
+
+-------------------------------------------------------------------------------------------
+### Create GE_Dataset
+| Description    | Creates a General Election dataset with constituencies, parties, and members          |
+| -------------- | ------------------------------------------------------------------------------------- |
+| Endpoint       | `http://localhost:3001/api/ge-dataset`                                                |
+| HTTP Method    | POST                                                                                  |
+| Sample Request | `{ "year": "2026", "poll_start": "...", "poll_end": "...", "constituencies": [...] }` |
+| 200 Response   | `{ "success": true, "mainId": 5 }`                                                    |
+| 400 Response   | `{ "error": "Missing dataset fields" }`                                               |
+
+-------------------------------------------------------------------------------------------
+### Get All Created Elections
+| Description  | Retrieves full election hierarchy (GE → Constituencies → Parties → Members) |
+| ------------ | --------------------------------------------------------------------------- |
+| Endpoint     | `http://localhost:3001/api/elections`                                       |
+| HTTP Method  | GET                                                                         |
+| 200 Response | `[ { "id": 1, "year": "2026", "constituencies": [...] } ]`                  |
+
+-------------------------------------------------------------------------------------------
+### Get All Created Elections with ID
+| Description             | Retrieves full dataset of a General Election including constituencies, parties, and members |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| Endpoint                | `http://localhost:3001/api/ge-dataset/:id`                                                  |
+| HTTP Method             | GET                                                                                         |
+| Authentication Required | (Depends on your middleware)                                                                |
+| 200 Response Example    | See below                                                                                   |
+| 404 Response            | `{ "error": "Dataset not found" }`                                                          |
+| 500 Response            | `{ "error": "Failed to fetch dataset" }`                                                    |
+
+-------------------------------------------------------------------------------------------
+### Update Specific Election Dataset with ID (Date, Start, End)
+| Description             | Updates poll start and end dates for an election (only if not started) |
+| ----------------------- | ---------------------------------------------------------------------- |
+| Endpoint                | `http://localhost:3001/api/elections/:id`                              |
+| HTTP Method             | PUT                                                                    |
+| Authentication Required | (Depends on your middleware)                                           |
+| Request Body Required   | Yes                                                                    |
+| 200 Response            | `{ "message": "Election updated successfully" }`                       |
+| 400 Response            | `{ "error": "Cannot edit election that has already started" }`         |
+| 404 Response            | `{ "error": "Election not found" }`                                    |
+| 500 Response            | `{ "error": "Server error" }`                                          |
+
+-------------------------------------------------------------------------------------------
+### Delete Election Dataset
+| Description             | Deletes an election (only if it has not started)         |
+| ----------------------- | -------------------------------------------------------- |
+| Endpoint                | `http://localhost:3001/api/elections/:id`                |
+| HTTP Method             | DELETE                                                   |
+| Authentication Required | (Depends on your middleware)                             |
+| 200 Response            | `{ "message": "Election deleted successfully" }`         |
+| 400 Response            | `{ "error": "Cannot delete election that has started" }` |
+| 404 Response            | `{ "error": "Election not found" }`                      |
+| 500 Response            | `{ "error": "Server error" }`                            |
+
+-------------------------------------------------------------------------------------------
+### Get Vote Context(Votes information)
+| Description                  | Retrieves voting context for logged-in citizen                            |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Endpoint                     | `http://localhost:3001/api/vote/context`                                  |
+| HTTP Method                  | GET                                                                       |
+| Authentication Required      | Yes                                                                       |
+| 200 Response (Open)          | `{ "status": "open", "geConId": 1, "election": {...}, "parties": [...] }` |
+| 200 Response (Already Voted) | `{ "status": "voted" }`                                                   |
+| 200 Response (No Election)   | `{ "status": "no-election" }`                                             |
+
+-------------------------------------------------------------------------------------------
+### Submit Vote
+| Description             | Submits a vote for a party              |
+| ----------------------- | --------------------------------------- |
+| Endpoint                | `http://localhost:3001/api/vote`        |
+| HTTP Method             | POST                                    |
+| Authentication Required | Yes                                     |
+| Sample Request          | `{ "gePartyId": 3, "geConId": 2 }`      |
+| 200 Response            | `{ "success": true }`                   |
+| 400 Response            | `{ "error": "You have already voted" }` |
+
+-------------------------------------------------------------------------------------------
+### Get User Vote History
+| Description             | Retrieves logged-in user's vote history and election results               |
+| ----------------------- | -------------------------------------------------------------------------- |
+| Endpoint                | `http://localhost:3001/api/my-votes`                                       |
+| HTTP Method             | GET                                                                        |
+| Authentication Required | Yes                                                                        |
+| 200 Response            | `[ { "geId": 1, "year": "2026", "votedParty": {...}, "results": [...] } ]` |
+
+-------------------------------------------------------------------------------------------
+### Show Admin which Citizens voted in an election
+| Description             | Retrieves all eligible citizens for a specific election              |
+| ----------------------- | -------------------------------------------------------------------- |
+| Endpoint                | `http://localhost:3001/api/election/:id/citizens`                    |
+| HTTP Method             | GET                                                                  |
+| Authentication Required | Yes                                                                  |
+| 200 Response            | `[ { "username": "user1", "constituency": "East", "hasVoted": 1 } ]` |
+

@@ -1,0 +1,155 @@
+## User Stories
+
+| No. | As a       | I want                                        | So that                                                           |
+| --- | ---------- | --------------------------------------------- | ----------------------------------------------------------------- |
+| 1 | Civilian | to view the election constituency map | I can understand the geographical boundaries of each constituency |
+| 2 | Civilian | to view past election results by constituency | I can analyse historical voting outcomes |
+| 3 | Civilian | to filter election data by year | I can compare election results across different years |
+| 4 | Government | to view voter turnout statistics | I can assess voter participation levels |
+| 5 | Government | to download election datasets | I can perform further analysis and reporting |
+| 6 | Admin | to log into the system securely | I can manage the application with proper authorization |
+| 7 | Admin | to view election results across all constituencies | I can verify the accuracy and completeness of published election data|
+| 8 | Admin | to access voter turnout information | I can monitor participation trends across different constituencies|
+
+---
+
+---
+
+User Story 1:
+| | |
+| --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| As a User, I want to view the election constituency map so that I can understand the geographical boundaries of each constituency | |
+| ID: | 1 |
+| Name: | View Constituency Map |
+| Stakeholder and Goals: | Civilian → Understand constituency boundaries |
+| Description: | The user can view an interactive map displaying all election constituencies with clearly defined boundaries |
+| Actors: | Civilian |
+| Trigger: | User navigates to the "Electoral Map" page |
+| PreCondition: | Server is running, election boundary data is available and user must be login |
+| Normal Flow: | The system loads the map and displays constituency boundaries based on the selected election year |
+
+---
+
+---
+
+User Story 2:
+| | |
+| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| As a User, I want to view past election results by constituency so that I can analyse historical voting outcomes  | |
+| ID: | 2 |
+| Name: | View Past Election Results |
+| Stakeholder and Goals: | Civilian → Analyse election history |
+| Description: | The user can access the dashboard to view detailed election results from previous elections |
+| Actors: | Civilian |
+| Trigger: | User selects dashboard |
+| PreCondition: | Election result data must be available and user must be login |
+| Normal Flow: | The system retrieves and displays vote counts, winning parties, and percentages |
+
+
+---
+
+---
+
+User Story 3:
+| | |
+| ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| As a User, I want to filter election data by year so that I can compare results across different elections | |
+| ID: | 3 |
+| Name: | Filter Election Data by Year |
+| Stakeholder and Goals: | Civilian → Compare election results |
+| Description: | The user can select a specific election year to update both map and result displays |
+| Actors: | Civilian |
+| Trigger: | User selects a year from the year filter |
+| PreCondition: | Election data for multiple years exists, user must be in dashboard and login |
+| Normal Flow: | The system refreshes the map and data panels based on the selected year |
+
+
+---
+
+---
+
+User Story 4:
+| | |
+| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| As a Government user, I want to view voter turnout statistics so that I can assess voter participation levels | |
+| ID: | 4 |
+| Name: | View Voter Turnout Statistics |
+| Stakeholder and Goals: | Government → Monitor voter engagement |
+| Description: | The government user can view turnout percentages by constituency and election year |
+| Actors: | Government |
+| Trigger: | Government user selects the "More Details" option  from dashboard|
+| PreCondition: | User must be logged role and on dashboard |
+| Normal Flow: | The system calculates and displays turnout statistics using elector and vote count data |
+
+
+---
+
+---
+
+User Story 5:
+| | |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| As a Government user, I want to download election datasets so that I can perform further analysis and reporting | |
+| ID: | 5 |
+| Name: | Download Election Datasets |
+| Stakeholder and Goals: | Government → Perform data analysis |
+| Description: | The government user can download official election datasets in CSV format |
+| Actors: | Government |
+| Trigger: | User clicks the "Download Current Dataset" button |
+| PreCondition: | User must be logged in, dataset must exist and the user must in the "More Details" Screen of the Dashboard |
+| Normal Flow: | The system retrieves the dataset and downloads it to the user's device |
+
+
+---
+
+---
+
+User Story 6:
+| | |
+| ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| As an Admin, I want to log into the system securely so that I can manage the application with proper authorization | |
+| ID: | 6 |
+| Name: | Secure Admin Login |
+| Stakeholder and Goals: | Admin → Secure system access |
+| Description: | The admin logs in using a username and password validated by the system |
+| Actors: | Admin |
+| Trigger: | Admin submits login credentials |
+| PreCondition: | Admin account exists in the database |
+| Normal Flow: | The system authenticates the admin and grants access to admin features |
+
+---
+
+---
+
+User Story 7:
+| | |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| As an Admin, I want to view election results across all constituencies so that I can verify the accuracy and completeness of published election data |                                                                                                        |
+| ID: | 7 |
+| Name: | View All Constituency Election Results |
+| Stakeholder and Goals: | Admin → Verify election data accuracy |
+| Description: | The admin can view a comprehensive table of election results for all constituencies and election years |
+| Actors: | Admin |
+| Trigger: | Admin navigates to the "Dashboard" |
+| PreCondition: | Admin must be logged in and election data must be available |
+| Normal Flow: | The system retrieves election data from datasets and displays consolidated results for review |
+---
+
+---
+
+User Story 8:
+| | |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| As an Admin, I want to access voter turnout information so that I can monitor participation trends across different constituencies | |
+| ID: | 8 |
+| Name: | View Voter Turnout Information |
+| Stakeholder and Goals: | Admin → Monitor voter participation |
+| Description: | The admin can view voter turnout percentages calculated from elector and vote count data |
+| Actors: | Admin |
+| Trigger: | Admin selects a constituency or year from the dashboard and be login |
+| PreCondition: | Admin must be logged in and elector data must exist |
+| Normal Flow: | The system calculates and displays turnout statistics based on the selected filters |
+
+---
+
+---

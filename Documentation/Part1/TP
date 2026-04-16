@@ -1,0 +1,50 @@
+|Introduction|
+|------- |
+|Application Description: SG Electoral|
+|Purpose: With information collected from government database, created a Electoral Map and a Table which shows past election data|
+
+
+| Test Case ID| User Storu | Result |
+|------- | -------| ------- |
+|1| As a User, I want to view the election constituency map so that I can understand the geographical boundaries of each constituency|
+|2| As a User, I want to view past election results by constituency so that I can analyse historical voting outcomes|
+|3| As a User, I want to filter election data by year so that I can compare results across different elections|
+|4| As a Government user, I want to view voter turnout statistics so that I can assess voter participation levels|
+|5| As a Government user, I want to download election datasets so that I can perform further analysis and reporting |
+|6| As an Admin, I want to log into the system securely so that I can manage the application with proper authorization|
+|7| As an Admin, I want to view election results across all constituencies so that I can verify the accuracy and completeness of published election data|
+|8| As an Admin, I want to access voter turnout information so that I can monitor participation trends across different constituencies|
+
+
+| Beta-Testing Report| |
+|------- | -------|
+|Project Name| SG-Election|
+|Phase| Beta-Testing|
+|Date| 05/01/2026|
+|Remarks| Coding is Done. Documenting Result|
+
+| Test Case ID| Test Case Description | Result |
+|------- | -------| ------- |
+|#BT-1| Able to type username| Passed|
+|#BT-2| Able to type password (Password is hidden)| Passed|
+|#BT-3| Access is forbidden if credentials is wrong| Passed|
+|#BT-4| Able Login with correct credentials| Passed|
+|#BT-5| Able to logout, clearing token| Passed|
+|#BT-6| Able to view Simplified Dataset| Passed|
+|#BT-7| Able to view Detailed Dataset| Passed|
+|#BT-8| Able to sort by Constituency in Simplified Dataset| Passed|
+|#BT-9| Able to sort by Winner in Simplified Dataset| Passed|
+|#BT-10| Able to sort by Margin in Simplified Dataset| Passed|
+|#BT-11| Able to filter by Year in Simplified Dataset| Passed|
+|#BT-12| Able to filter by Year Detailed Dataset| Passed|
+|#BT-13| Able to filter by Year in Simplified Dataset| Passed|
+|#BT-14| Able to filter by Year Detailed Dataset| Passed|
+|#BT-15| Able to Search for Constituency in Simplified Dataset| Passed|
+|#BT-16| Able to Search for Constituency Detailed Dataset| Passed|
+|#BT-17| Able to download Current Dataset in Detailed Dataset| Passed|
+|#BT-18| Able to view Electoral Map| Passed|
+|#BT-19| Able to Filter Year in Electoral Map| Passed|
+|#BT-20| Able to switch to Winner Map in Electoral Map| Passed|
+|#BT-21| Able to see legends for Winner Map in Electoral Map| Passed|
+|#BT-22| Able to select Constituency on Electoral Map| Passed|
+|#BT-23| Able to View Parties on Electoral Map| Passed|

@@ -1,0 +1,120 @@
+## User Stories
+
+| No. | As a       | I want                                        | So that                                                           |
+| --- | ---------- | --------------------------------------------- | ----------------------------------------------------------------- |
+| 1 | User | to see the results of the elections | I can see who wins |
+| 2 | Admin | to create Account | I can assign them to citizens|
+| 3 | Admin | to edit Account information | I keep the information up-to-date.|
+| 4 | Admin | to create an Election | I can start the election|
+| 5 | Admin | to add Constituency, Parties and Party Members | the election data is accurate|
+| 6 | Citizen | to vote in the General Election | I can select who I wish to represent me|
+
+---
+
+---
+
+User Story 1:
+| | |
+| --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| As a User, I want to be able to see the results of the elections so that I can see who wins | |
+| ID: | 1 |
+| Name: | View Election Results |
+| Stakeholder and Goals: | Citizen/Admin → View Election Results |
+| Description: | The user can view the results of a closed Election. Citizen are only able to view the results of their Constituency and view their vote. Admin are able to see more information such as all the Constituency and who has yet to vote |
+| Actors: | User |
+| Trigger: | User navigates to the "View GE" page |
+| PreCondition: | Server is running, user must be login and election must be closed |
+| Normal Flow: | The system check if the election is closed before showing the data. For Admin they would be showing information, such all the Constituency and condition of citizens who are able to vote. For Citizen, they would only see the results of their constituency and have information such as the party they have chosen. |
+
+---
+
+---
+
+User Story 2:
+| | |
+| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| As an Admin, I want to be able to create Account so that I can assign them to citizens | |
+| ID: | 2 |
+| Name: | Create Account |
+| Stakeholder and Goals: | Admin → Create Account |
+| Description: | The user can create account for user to interact with user. |
+| Actors: | Admin |
+| Trigger: | Admin Enter Account Management |
+| PreCondition: | Server must be on, Admin must be login in and username must be unique |
+| Normal Flow: | Admin must type into the first row(empty row) and input a username, password and select a role and Constituency before hitting the "Enter" key. This would create an Account in the database |
+
+
+---
+
+---
+
+User Story 3:
+| | |
+| ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| As an Admin, I want to be able to edit Account information so that I keep the information up-to-date. | |
+| ID: | 3 |
+| Name: | Edit Account Information |
+| Stakeholder and Goals: | Admin → Edit Account Information |
+| Description: | The user can change the results in any entries and, after the changes are made, is able to press Update Entries Button. |
+| Actors: | Admin |
+| Trigger: | Pressing the Update Entries Button |
+| PreCondition: | Server must be active, Admin must be login and Existing Account needs to be present. |
+| Normal Flow: | After changing the information as desired and pressing the button, the system woul update the changes in the database.  |
+
+
+---
+
+---
+
+User Story 4:
+| | |
+| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| As a Admin, I want to be able to create an Election so that I can start the election | |
+| ID: | 4 |
+| Name: | Create New Election Dataset |
+| Stakeholder and Goals: | Admin → Create Election Dataset |
+| Description: | Admin is able to create a new Election Dataset to set up a General Election |
+| Actors: | Admin |
+| Trigger: | Entering the Create GE Page|
+| PreCondition: | Admin must be login in |
+| Normal Flow: | Admin has to select a Year, Start and End Date for the Election. They would then need to select the Constituency, Party and Party Members involved in the election. After setting in all the information, the user would click Create Dataset. It would prompt with a pop-up, showing all the election information condensed and the admin would need to confirm the information. |
+
+
+---
+
+---
+
+User Story 5:
+| | |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| As a Admin, I want to be able to manage Constituency, Parties and Party Members so that the election data is accurate | |
+| ID: | 5 |
+| Name: | Manage Constituency, Parties and Party Members |
+| Stakeholder and Goals: | Admin → Manage Constituency, Parties and Party Members |
+| Description: | Admin are able to Manage Constituency, Parties and Party Members in order to create a accurate GE |
+| Actors: | Admin |
+| Trigger: | User clicks the "Manage Constituency/ Manage Party/ Manage Party Members" button |
+| PreCondition: | Admin must be login |
+| Normal Flow: | After the button for their desired target, the user is able to add and delete Constituency, Parties and Party Members based on what button they have selected. |
+
+
+---
+
+---
+
+User Story 6:
+| | |
+| ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| As an Citizen, I want to vote in the General Election, so that I can select who I wish to represent me | |
+| ID: | 6 |
+| Name: | Vote in GE |
+| Stakeholder and Goals: | Citizen → Vote in GE |
+| Description: | When there is Open Election, citizens are able to log in and vote for the Party in their Constituency |
+| Actors: | Citizen |
+| Trigger: | Citizen enter "Voting Site" |
+| PreCondition: | Citizen must be logged in and There is an Open Election which the citizen's Constituency is a part of |
+| Normal Flow: | When visiting the "Voting Site", if there is a Open Election and the citizen Constituency is involved, citizens are able to view the party that wish to represent them and they are able to select which Party to vote for |
+
+---
+
+---
